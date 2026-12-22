@@ -1,0 +1,1505 @@
+{
+  "cases": [
+    {
+      "case": "flag_constants",
+      "expected": [
+        1,
+        8388608,
+        2097152,
+        262144,
+        4194304,
+        1048576,
+        131072,
+        65536,
+        16,
+        8,
+        7,
+        6,
+        2,
+        2147483648,
+        8388608,
+        4194304,
+        2097152,
+        262144,
+        524288,
+        67108864,
+        8388608,
+        2097152,
+        131072,
+        262144,
+        33554432,
+        4194304,
+        1048576,
+        65536
+      ],
+      "got": [
+        1,
+        8388608,
+        2097152,
+        262144,
+        4194304,
+        1048576,
+        131072,
+        65536,
+        16,
+        8,
+        7,
+        6,
+        2,
+        2147483648,
+        8388608,
+        4194304,
+        2097152,
+        262144,
+        524288,
+        67108864,
+        8388608,
+        2097152,
+        131072,
+        262144,
+        33554432,
+        4194304,
+        1048576,
+        65536
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_preflight_order",
+      "expected": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG",
+        "temBAD_AMOUNT",
+        "temBAD_LIMIT",
+        "temBAD_CURRENCY",
+        "temBAD_LIMIT",
+        "temDST_NEEDED",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG",
+        "temBAD_AMOUNT",
+        "temBAD_LIMIT",
+        "temBAD_CURRENCY",
+        "temBAD_LIMIT",
+        "temDST_NEEDED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_preclaim_auth_self_dst",
+      "expected": [
+        "terNO_ACCOUNT",
+        "tefNO_AUTH_REQUIRED",
+        "tesSUCCESS",
+        "temDST_IS_SRC",
+        "temDST_IS_SRC",
+        "tesSUCCESS",
+        "tecNO_DST",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "tefNO_AUTH_REQUIRED",
+        "tesSUCCESS",
+        "temDST_IS_SRC",
+        "temDST_IS_SRC",
+        "tesSUCCESS",
+        "tecNO_DST",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_preclaim_pseudo_dst",
+      "expected": [
+        "tecAMM_EMPTY",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecPSEUDO_ACCOUNT"
+      ],
+      "got": [
+        "tecAMM_EMPTY",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecPSEUDO_ACCOUNT"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_preclaim_freeze_invariants",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_deep_freeze_existing_unfrozen",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          37814272,
+          0,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          75628544,
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          37814272,
+          0,
+          0
+        ]
+      ],
+      "got": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          37814272,
+          0,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          75628544,
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          37814272,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "compute_freeze_flags",
+      "expected": [
+        37748736,
+        8388608,
+        0,
+        0,
+        0,
+        0
+      ],
+      "got": [
+        37748736,
+        8388608,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_create_line_flags",
+      "expected": [
+        [
+          "tesSUCCESS",
+          65536,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          78249984,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          2162688,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          1179648,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          327680,
+          1
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          65536,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          78249984,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          2162688,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          1179648,
+          1
+        ],
+        [
+          "tesSUCCESS",
+          327680,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_create_redundant",
+      "expected": [
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        [
+          "tecNO_LINE_REDUNDANT",
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "reserve_create_formula",
+      "expected": [
+        0,
+        0,
+        16,
+        18,
+        32
+      ],
+      "got": [
+        0,
+        0,
+        16,
+        18,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_create_insufficient_reserve",
+      "expected": [
+        [
+          "tecNO_LINE_INSUF_RESERVE",
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        [
+          "tecNO_LINE_INSUF_RESERVE",
+          0,
+          0
+        ],
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_modify_quality",
+      "expected": [
+        [
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "got": [
+        [
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_modify_noripple",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1114112
+        ],
+        "tecNO_PERMISSION",
+        [
+          "tesSUCCESS",
+          196608
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          1114112
+        ],
+        "tecNO_PERMISSION",
+        [
+          "tesSUCCESS",
+          196608
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_modify_auth_idempotent",
+      "expected": [
+        [
+          "tesSUCCESS",
+          327680
+        ],
+        [
+          "tesSUCCESS",
+          655360
+        ],
+        "tefNO_AUTH_REQUIRED",
+        "tesSUCCESS:trustDelete"
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          327680
+        ],
+        [
+          "tesSUCCESS",
+          655360
+        ],
+        "tefNO_AUTH_REQUIRED",
+        "tesSUCCESS:trustDelete"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_modify_freeze_transitions",
+      "expected": [
+        [
+          "tesSUCCESS",
+          4259840,
+          1,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          4259840,
+          1,
+          0
+        ],
+        [
+          "tesSUCCESS:trustDelete",
+          0,
+          -1,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          4259840,
+          1,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          4259840,
+          1,
+          0
+        ],
+        [
+          "tesSUCCESS:trustDelete",
+          0,
+          -1,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          65536
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_delete_default_conditions",
+      "expected": [
+        "tesSUCCESS:trustDelete",
+        "tesSUCCESS:trustDelete",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tesSUCCESS:trustDelete",
+        "tesSUCCESS:trustDelete",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "settrust_modify_insufficient_reserve",
+      "expected": [
+        "tecINSUF_RESERVE_LINE",
+        "tesSUCCESS",
+        "tesSUCCESS:trustDelete"
+      ],
+      "got": [
+        "tecINSUF_RESERVE_LINE",
+        "tesSUCCESS",
+        "tesSUCCESS:trustDelete"
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_frozen_helper",
+      "expected": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "got": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_deep_frozen_helper",
+      "expected": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "got": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_global_frozen_helper",
+      "expected": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "got": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "account_holds_freeze_handling",
+      "expected": [
+        50,
+        -50,
+        0,
+        0,
+        50,
+        0
+      ],
+      "got": [
+        50,
+        -50,
+        0,
+        0,
+        50,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "case": "check_freeze_payment_step",
+      "expected": [
+        "terNO_LINE",
+        "terNO_LINE",
+        "tesSUCCESS",
+        "terNO_LINE",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "terNO_LINE",
+        "terNO_LINE",
+        "tesSUCCESS",
+        "terNO_LINE",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "require_auth_helper",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_requireauth",
+      "expected": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG",
+        "tecOWNERS",
+        "terOWNERS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          262144
+        ],
+        [
+          "tesSUCCESS",
+          0
+        ]
+      ],
+      "got": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG",
+        "tecOWNERS",
+        "terOWNERS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          262144
+        ],
+        [
+          "tesSUCCESS",
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_nofreeze_globalfreeze",
+      "expected": [
+        [
+          "tesSUCCESS",
+          2097152
+        ],
+        [
+          "tecNEED_MASTER_KEY",
+          0
+        ],
+        [
+          "tesSUCCESS",
+          3145728
+        ],
+        [
+          "tesSUCCESS",
+          2097152
+        ],
+        [
+          "tesSUCCESS",
+          4194304
+        ],
+        [
+          "tesSUCCESS",
+          0
+        ],
+        [
+          "tesSUCCESS",
+          6291456
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          2097152
+        ],
+        [
+          "tecNEED_MASTER_KEY",
+          0
+        ],
+        [
+          "tesSUCCESS",
+          3145728
+        ],
+        [
+          "tesSUCCESS",
+          2097152
+        ],
+        [
+          "tesSUCCESS",
+          4194304
+        ],
+        [
+          "tesSUCCESS",
+          0
+        ],
+        [
+          "tesSUCCESS",
+          6291456
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_clawback_flag_set",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tecOWNERS",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          2147483648
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          0
+        ]
+      ],
+      "got": [
+        "tecNO_PERMISSION",
+        "tecOWNERS",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          2147483648
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_clawback_clear_and_conflict",
+      "expected": [
+        [
+          "tesSUCCESS",
+          2147483648
+        ],
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          2149580800
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          2147483648
+        ],
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          2149580800
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_clawback_clear_nonempty_owner_dir",
+      "expected": [
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          true
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          true
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          false
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          0,
+          true
+        ],
+        "temINVALID_FLAG"
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          true
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          true
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          2147483648,
+          false
+        ],
+        [
+          "tesSUCCESS",
+          "tesSUCCESS",
+          0,
+          true
+        ],
+        "temINVALID_FLAG"
+      ],
+      "pass": true
+    },
+    {
+      "case": "clawback_preflight_iou",
+      "expected": [
+        "temMALFORMED",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temMALFORMED",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "clawback_preclaim_order",
+      "expected": [
+        "terNO_ACCOUNT",
+        "tecPSEUDO_ACCOUNT",
+        "tecAMM_ACCOUNT",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_LINE",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecINSUFFICIENT_FUNDS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "tecPSEUDO_ACCOUNT",
+        "tecAMM_ACCOUNT",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecNO_LINE",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tecINSUFFICIENT_FUNDS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "clawback_apply_min",
+      "expected": [
+        50,
+        30,
+        50
+      ],
+      "got": [
+        50,
+        30,
+        50
+      ],
+      "pass": true
+    },
+    {
+      "case": "clawback_frozen_deep_frozen_end_to_end",
+      "expected": [
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          50
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          50
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          30,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tecNO_PERMISSION",
+          0,
+          50,
+          0
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          50
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          50
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          30,
+          50,
+          0
+        ],
+        [
+          "tesSUCCESS",
+          50,
+          50,
+          0
+        ],
+        [
+          "tecNO_PERMISSION",
+          0,
+          50,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "tx_amendment_gates",
+      "expected": [
+        "temDISABLED",
+        "tesSUCCESS",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temDISABLED",
+        "tesSUCCESS",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ammclawback_preflight",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temINVALID_FLAG",
+        "temMALFORMED",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temINVALID_FLAG",
+        "temMALFORMED",
+        "temBAD_AMOUNT",
+        "temBAD_AMOUNT",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ammclawback_preclaim",
+      "expected": [
+        "terNO_ACCOUNT",
+        "terNO_AMM",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "terNO_AMM",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "freeze_consumers_model",
+      "expected": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        "terNO_LINE",
+        "terNO_LINE",
+        "tesSUCCESS",
+        "terNO_LINE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tecUNFUNDED_OFFER",
+        "tecUNFUNDED_OFFER",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_ISSUER",
+        "terNO_ACCOUNT",
+        "tecNO_LINE",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "remove_offer",
+        "unfunded_owner_funds_zero",
+        "keep_offer",
+        "unfunded_owner_funds_zero",
+        "keep_offer",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecPATH_PARTIAL",
+        "tecPATH_PARTIAL",
+        "tecPATH_PARTIAL",
+        "tecNO_LINE",
+        "tecNO_AUTH",
+        "tecNO_AUTH",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecPATH_PARTIAL",
+        "tesSUCCESS",
+        "tecNO_AUTH",
+        "tecNO_AUTH",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecINSUFFICIENT_FUNDS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecAMM_BALANCE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS"
+      ],
+      "got": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        "terNO_LINE",
+        "terNO_LINE",
+        "tesSUCCESS",
+        "terNO_LINE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tecUNFUNDED_OFFER",
+        "tecUNFUNDED_OFFER",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_ISSUER",
+        "terNO_ACCOUNT",
+        "tecNO_LINE",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tesSUCCESS",
+        "remove_offer",
+        "unfunded_owner_funds_zero",
+        "keep_offer",
+        "unfunded_owner_funds_zero",
+        "keep_offer",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecPATH_PARTIAL",
+        "tecPATH_PARTIAL",
+        "tecPATH_PARTIAL",
+        "tecNO_LINE",
+        "tecNO_AUTH",
+        "tecNO_AUTH",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecPATH_PARTIAL",
+        "tesSUCCESS",
+        "tecNO_AUTH",
+        "tecNO_AUTH",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecINSUFFICIENT_FUNDS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_LINE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS",
+        "tecFROZEN",
+        "tecNO_AUTH",
+        "tesSUCCESS",
+        "tecAMM_BALANCE",
+        "tecFROZEN",
+        "tecFROZEN",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "invariant_transfers_not_frozen",
+      "expected": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "got": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "delegate_settrust_permission",
+      "expected": [
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "exact_result_codes",
+      "expected": [
+        -299,
+        -298,
+        -297,
+        -293,
+        -279,
+        -278,
+        -276,
+        -273,
+        -191,
+        -96,
+        -94,
+        -93,
+        -87,
+        0,
+        122,
+        124,
+        126,
+        127,
+        132,
+        134,
+        135,
+        137,
+        139,
+        142,
+        159,
+        166,
+        168,
+        196,
+        198
+      ],
+      "got": [
+        -299,
+        -298,
+        -297,
+        -293,
+        -279,
+        -278,
+        -276,
+        -273,
+        -191,
+        -96,
+        -94,
+        -93,
+        -87,
+        0,
+        122,
+        124,
+        126,
+        127,
+        132,
+        134,
+        135,
+        137,
+        139,
+        142,
+        159,
+        166,
+        168,
+        196,
+        198
+      ],
+      "pass": true
+    },
+    {
+      "case": "constants_canonical_sha256_full",
+      "expected": "e0072dead3b71807888da684d009f5d6987ca0c24d5e764749e2419b8b3c7382",
+      "got": "e0072dead3b71807888da684d009f5d6987ca0c24d5e764749e2419b8b3c7382",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "e0072dead3b71807888da684d009f5d6987ca0c24d5e764749e2419b8b3c7382",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
